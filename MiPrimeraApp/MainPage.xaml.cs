@@ -1,13 +1,17 @@
-﻿using System.Collections.ObjectModel;
+﻿
+using System.Collections.ObjectModel;
 using System.Linq;
 using MiPrimeraApp.Models;
 using MiPrimeraApp.Database;
+using MiPrimeraApp.Services;
 
 namespace MiPrimeraApp;
 
 public partial class MainPage : ContentPage
 {
     private readonly UsuarioDatabase _database = new();
+
+    private readonly UsuarioApiService _apiService = new();
 
     private ObservableCollection<Usuario> usuarios = new();
 
@@ -19,7 +23,31 @@ public partial class MainPage : ContentPage
 
         usuariosCollection.ItemsSource = usuarios;
 
-        _ = CargarUsuariosAsync();
+        // Consultar usuarios desde nuestra REST API
+        _ = CargarUsuariosDesdeApiAsync();
+    }
+
+    // READ: Obtener usuarios desde la REST API
+    private async Task CargarUsuariosDesdeApiAsync()
+    {
+        try
+        {
+            var lista = await _apiService.ObtenerUsuariosAsync();
+
+            usuarios.Clear();
+
+            foreach (var usuario in lista)
+            {
+                usuarios.Add(usuario);
+            }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Error de conexión",
+                $"No se pudieron obtener los usuarios desde la API: {ex.Message}",
+                "Aceptar");
+        }
     }
 
     // READ: Cargar usuarios desde SQLite
@@ -45,7 +73,7 @@ public partial class MainPage : ContentPage
         }
     }
 
-    // CREATE: Registrar usuario
+    // CREATE: Registrar usuario en SQLite
     private async void OnRegistrarClicked(object sender, EventArgs e)
     {
         string nombre = nombreEntry.Text?.Trim() ?? "";
@@ -78,7 +106,7 @@ public partial class MainPage : ContentPage
 
             await DisplayAlert(
                 "Éxito",
-                "Usuario registrado correctamente.",
+                "Usuario registrado correctamente en SQLite.",
                 "Aceptar");
         }
         catch (Exception ex)
@@ -92,7 +120,8 @@ public partial class MainPage : ContentPage
         object sender,
         SelectionChangedEventArgs e)
     {
-        usuarioSeleccionado = e.CurrentSelection.FirstOrDefault() as Usuario;
+        usuarioSeleccionado =
+            e.CurrentSelection.FirstOrDefault() as Usuario;
 
         if (usuarioSeleccionado != null)
         {
@@ -101,7 +130,7 @@ public partial class MainPage : ContentPage
         }
     }
 
-    // UPDATE: Actualizar usuario
+    // UPDATE: Actualizar usuario en SQLite
     private async void OnActualizarClicked(object sender, EventArgs e)
     {
         if (usuarioSeleccionado == null)
@@ -150,7 +179,7 @@ public partial class MainPage : ContentPage
 
             await DisplayAlert(
                 "Éxito",
-                "Usuario actualizado correctamente.",
+                "Usuario actualizado correctamente en SQLite.",
                 "Aceptar");
         }
         catch (Exception ex)
@@ -159,7 +188,7 @@ public partial class MainPage : ContentPage
         }
     }
 
-    // DELETE: Eliminar usuario
+    // DELETE: Eliminar usuario de SQLite
     private async void OnEliminarClicked(object sender, EventArgs e)
     {
         if (usuarioSeleccionado == null)
@@ -191,7 +220,7 @@ public partial class MainPage : ContentPage
 
             await DisplayAlert(
                 "Éxito",
-                "Usuario eliminado correctamente.",
+                "Usuario eliminado correctamente de SQLite.",
                 "Aceptar");
         }
         catch (Exception ex)
