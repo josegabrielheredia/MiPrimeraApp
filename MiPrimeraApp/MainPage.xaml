@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MiPrimeraApp.MainPage"
+    Title="Registro de usuarios"
+    BackgroundColor="#F1F5F9">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="18">
+
+            <Label
+                Text="Registro de usuarios"
+                FontSize="27"
+                FontAttributes="Bold"
+                TextColor="#1E3A8A"
+                HorizontalOptions="Center"/>
+
+            <Label
+                Text="Sistema de administración de usuarios"
+                FontSize="15"
+                TextColor="Gray"
+                HorizontalOptions="Center"/>
+
+            <Frame
+                BackgroundColor="White"
+                CornerRadius="12"
+                Padding="18"
+                HasShadow="True">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Nombre"
+                        FontAttributes="Bold"
+                        TextColor="#334155"/>
+
+                    <Entry
+                        x:Name="nombreEntry"
+                        Placeholder="Ingrese el nombre"
+                        TextColor="Black"
+                        BackgroundColor="#F8FAFC"/>
+
+                    <Label
+                        Text="Apellido"
+                        FontAttributes="Bold"
+                        TextColor="#334155"/>
+
+                    <Entry
+                        x:Name="apellidoEntry"
+                        Placeholder="Ingrese el apellido"
+                        TextColor="Black"
+                        BackgroundColor="#F8FAFC"/>
+
+                    <Button
+                        Text="Registrar usuario"
+                        BackgroundColor="#2563EB"
+                        TextColor="White"
+                        CornerRadius="8"
+                        Clicked="OnRegistrarClicked"/>
+
+                    <Button
+                        Text="Actualizar usuario"
+                        BackgroundColor="#D97706"
+                        TextColor="White"
+                        CornerRadius="8"
+                        Clicked="OnActualizarClicked"/>
+
+                    <Button
+                        Text="Eliminar usuario"
+                        BackgroundColor="#DC2626"
+                        TextColor="White"
+                        CornerRadius="8"
+                        Clicked="OnEliminarClicked"/>
+
+                    <Button
+                        Text="Limpiar campos"
+                        BackgroundColor="#64748B"
+                        TextColor="White"
+                        CornerRadius="8"
+                        Clicked="OnLimpiarClicked"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label
+                Text="Usuarios registrados"
+                FontSize="21"
+                FontAttributes="Bold"
+                TextColor="#1E293B"/>
+
+            <CollectionView
+                x:Name="usuariosCollection"
+                SelectionMode="Single"
+                SelectionChanged="OnUsuarioSeleccionado">
+
+                <CollectionView.EmptyView>
+                    <Label
+                        Text="No hay usuarios registrados."
+                        TextColor="Gray"
+                        HorizontalOptions="Center"
+                        Padding="15"/>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame
+                            BackgroundColor="White"
+                            CornerRadius="8"
+                            Padding="15"
+                            Margin="0,5">
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label
+                                    Text="{Binding Nombre}"
+                                    FontAttributes="Bold"
+                                    FontSize="17"
+                                    TextColor="#1E3A8A"/>
+
+                                <Label
+                                    Text="{Binding Apellido}"
+                                    FontSize="15"
+                                    TextColor="#475569"/>
+                            </VerticalStackLayout>
+
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
