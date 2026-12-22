@@ -30,64 +30,55 @@
 
                 <VerticalStackLayout Spacing="12">
 
-                    <Label
-                        Text="Nombre"
-                        FontAttributes="Bold"
-                        TextColor="#334155"/>
+                    <Label Text="Nombre"
+                           FontAttributes="Bold"
+                           TextColor="#334155"/>
 
-                    <Entry
-                        x:Name="nombreEntry"
-                        Placeholder="Ingrese el nombre"
-                        TextColor="Black"
-                        BackgroundColor="#F8FAFC"/>
+                    <Entry x:Name="nombreEntry"
+                           Placeholder="Ingrese el nombre"
+                           TextColor="Black"
+                           BackgroundColor="#F8FAFC"/>
 
-                    <Label
-                        Text="Apellido"
-                        FontAttributes="Bold"
-                        TextColor="#334155"/>
+                    <Label Text="Apellido"
+                           FontAttributes="Bold"
+                           TextColor="#334155"/>
 
-                    <Entry
-                        x:Name="apellidoEntry"
-                        Placeholder="Ingrese el apellido"
-                        TextColor="Black"
-                        BackgroundColor="#F8FAFC"/>
+                    <Entry x:Name="apellidoEntry"
+                           Placeholder="Ingrese el apellido"
+                           TextColor="Black"
+                           BackgroundColor="#F8FAFC"/>
 
-                    <Button
-                        Text="Registrar usuario"
-                        BackgroundColor="#2563EB"
-                        TextColor="White"
-                        CornerRadius="8"
-                        Clicked="OnRegistrarClicked"/>
+                    <Button Text="Registrar usuario"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Clicked="OnRegistrarClicked"/>
 
-                    <Button
-                        Text="Actualizar usuario"
-                        BackgroundColor="#D97706"
-                        TextColor="White"
-                        CornerRadius="8"
-                        Clicked="OnActualizarClicked"/>
+                    <Button Text="Actualizar usuario"
+                            BackgroundColor="#D97706"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Clicked="OnActualizarClicked"/>
 
-                    <Button
-                        Text="Eliminar usuario"
-                        BackgroundColor="#DC2626"
-                        TextColor="White"
-                        CornerRadius="8"
-                        Clicked="OnEliminarClicked"/>
+                    <Button Text="Eliminar usuario"
+                            BackgroundColor="#DC2626"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Clicked="OnEliminarClicked"/>
 
-                    <Button
-                        Text="Limpiar campos"
-                        BackgroundColor="#64748B"
-                        TextColor="White"
-                        CornerRadius="8"
-                        Clicked="OnLimpiarClicked"/>
+                    <Button Text="Limpiar campos"
+                            BackgroundColor="#64748B"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Clicked="OnLimpiarClicked"/>
 
                 </VerticalStackLayout>
             </Frame>
 
-            <Label
-                Text="Usuarios registrados"
-                FontSize="21"
-                FontAttributes="Bold"
-                TextColor="#1E293B"/>
+            <Label Text="Usuarios registrados"
+                   FontSize="21"
+                   FontAttributes="Bold"
+                   TextColor="#1E293B"/>
 
             <CollectionView
                 x:Name="usuariosCollection"
@@ -95,39 +86,86 @@
                 SelectionChanged="OnUsuarioSeleccionado">
 
                 <CollectionView.EmptyView>
-                    <Label
-                        Text="No hay usuarios registrados."
-                        TextColor="Gray"
-                        HorizontalOptions="Center"
-                        Padding="15"/>
+                    <Label Text="No hay usuarios registrados."
+                           TextColor="Gray"
+                           HorizontalOptions="Center"
+                           Padding="15"/>
                 </CollectionView.EmptyView>
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
-                        <Frame
-                            BackgroundColor="White"
-                            CornerRadius="8"
-                            Padding="15"
-                            Margin="0,5">
+                        <Frame BackgroundColor="White"
+                               CornerRadius="8"
+                               Padding="15"
+                               Margin="0,5">
 
                             <VerticalStackLayout Spacing="4">
-                                <Label
-                                    Text="{Binding Nombre}"
-                                    FontAttributes="Bold"
-                                    FontSize="17"
-                                    TextColor="#1E3A8A"/>
+                                <Label Text="{Binding Nombre}"
+                                       FontAttributes="Bold"
+                                       FontSize="17"
+                                       TextColor="#1E3A8A"/>
 
-                                <Label
-                                    Text="{Binding Apellido}"
-                                    FontSize="15"
-                                    TextColor="#475569"/>
+                                <Label Text="{Binding Apellido}"
+                                       FontSize="15"
+                                       TextColor="#475569"/>
                             </VerticalStackLayout>
 
                         </Frame>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
-
             </CollectionView>
+
+            <!-- REPRODUCTOR MULTIMEDIA -->
+
+            <Frame BackgroundColor="White"
+                   CornerRadius="12"
+                   Padding="18"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Reproductor multimedia"
+                           FontSize="21"
+                           FontAttributes="Bold"
+                           TextColor="#1E3A8A"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="Reproducción de archivo de audio"
+                           FontSize="14"
+                           TextColor="Gray"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="audio_actividad.mpeg"
+                           FontAttributes="Bold"
+                           TextColor="#334155"
+                           HorizontalOptions="Center"/>
+
+                    <Button Text="▶ Reproducir"
+                            BackgroundColor="#16A34A"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Clicked="OnReproducirAudioClicked"/>
+
+                    <Button Text="⏸ Pausar"
+                            BackgroundColor="#D97706"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Clicked="OnPausarAudioClicked"/>
+
+                    <Button Text="■ Detener"
+                            BackgroundColor="#DC2626"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Clicked="OnDetenerAudioClicked"/>
+
+                    <Label x:Name="estadoAudioLabel"
+                           Text="Estado: listo para reproducir"
+                           FontSize="13"
+                           TextColor="#475569"
+                           HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+            </Frame>
 
         </VerticalStackLayout>
     </ScrollView>

@@ -4,6 +4,7 @@ using System.Linq;
 using MiPrimeraApp.Models;
 using MiPrimeraApp.Database;
 using MiPrimeraApp.Services;
+using Plugin.Maui.Audio;
 
 namespace MiPrimeraApp;
 
@@ -16,6 +17,10 @@ public partial class MainPage : ContentPage
     private ObservableCollection<Usuario> usuarios = new();
 
     private Usuario? usuarioSeleccionado;
+
+    // Reproductor multimedia
+    private IAudioPlayer? _audioPlayer;
+    private Stream? _audioStream;
 
     public MainPage()
     {
@@ -243,5 +248,93 @@ public partial class MainPage : ContentPage
         usuarioSeleccionado = null;
 
         usuariosCollection.SelectedItem = null;
+    }
+
+    // MULTIMEDIA: Cargar el archivo de audio
+    private async Task CargarReproductorAsync()
+    {
+        if (_audioPlayer != null)
+            return;
+
+        _audioStream = await FileSystem.OpenAppPackageFileAsync(
+            "audio_actividad.mpeg");
+
+        _audioPlayer = AudioManager.Current.CreatePlayer(_audioStream);
+    }
+
+    // MULTIMEDIA: Reproducir audio
+    private async void OnReproducirAudioClicked(
+        object sender,
+        EventArgs e)
+    {
+        try
+        {
+            await CargarReproductorAsync();
+
+            _audioPlayer!.Play();
+
+            estadoAudioLabel.Text = "Estado: reproduciendo audio";
+        }
+        catch (Exception ex)
+        {
+            estadoAudioLabel.Text = "No se pudo reproducir el audio";
+
+            await DisplayAlert(
+                "Error multimedia",
+                ex.Message,
+                "Aceptar");
+        }
+    }
+
+    // MULTIMEDIA: Pausar audio
+    private async void OnPausarAudioClicked(
+        object sender,
+        EventArgs e)
+    {
+        if (_audioPlayer == null)
+        {
+            await DisplayAlert(
+                "Aviso",
+                "Primero debe iniciar la reproducción.",
+                "Aceptar");
+
+            return;
+        }
+
+        _audioPlayer.Pause();
+
+        estadoAudioLabel.Text = "Estado: audio pausado";
+    }
+
+    // MULTIMEDIA: Detener audio
+    private async void OnDetenerAudioClicked(
+        object sender,
+        EventArgs e)
+    {
+        if (_audioPlayer == null)
+        {
+            await DisplayAlert(
+                "Aviso",
+                "No hay ningún audio reproduciéndose.",
+                "Aceptar");
+
+            return;
+        }
+
+        _audioPlayer.Stop();
+
+        estadoAudioLabel.Text = "Estado: reproducción detenida";
+    }
+
+    // Liberar recursos multimedia al salir de la página
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+
+        _audioPlayer?.Dispose();
+        _audioPlayer = null;
+
+        _audioStream?.Dispose();
+        _audioStream = null;
     }
 }
